@@ -1,15 +1,491 @@
 {
   "pages": {
     "customer": {
-      "Title": "Customer Management",
-      "Description": "Manage customers dynamically",
+      "Title": "Our Premium Customers",
+      "Description": "List of premium members with their details",
       "Widgets": [
         {
-          "Type": "Button",
+  "Type": "Button",
+  "Props": {
+    "label": "Add New Member",
+    "variant": "primary",
+    "action": "AddPremiumMember",
+    "Style": {
+      "display": "flex",
+      "justifyContent": "flex-end",
+      "marginBottom": "12px"
+    }
+  }
+},
+
+        {
+          "Type": "Grid",
           "Props": {
-            "label": "Add Customer",
-            "variant": "primary",
-            "action": "OpenAddForm"
+            "Style":{
+              "width":"100%",
+              "marginTop":"10px"
+            },
+            "config": {
+              "DesignPattern": "CRUD",
+              "Widgets": [
+      {
+        "Id": "CustomerGrid",
+        "WidgetType": "Grid",
+        "DataSourceVerb": "GET",
+        "DataSource": "http://172.16.27.10:81/UIFramework/GetUsers",
+        "Style": {
+          "height": "600px",
+          "width": "100%"
+        },
+        "Actions": [
+          {
+            "Name": "View",
+            "Icon": "👁️",
+            "Handler": "viewRecord"
+          },
+         
+          {
+            "Name": "Delete",
+            "Icon": "🗑️",
+            "Handler": "deleteRecord"
+          }
+        ],
+        "Events": [
+          {
+            "EventName": "onRowSelect",
+            "Handler": "handleRowSelect"
+          },
+          {
+            "EventName": "onDataBound",
+            "Handler": "handleDataBound"
+          }
+        ],
+        "Columns": [
+          {
+            "Id": "Id",
+            "SourceField": "Id",
+            "DataType": "Number",
+            "Label": "ID",
+            "DefaultColumnWidth": 8,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true,
+            "ServerSortable": true
+          },
+          
+          {
+            "Id": "Name",
+            "SourceField": "Name",
+            "DataType": "String",
+            "Label": "Full Name",
+            "DefaultColumnWidth": 20,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true,
+            "ServerSortable": true
+          },
+          {
+            "Id": "Email",
+            "SourceField": "Email",
+            "DataType": "String",
+            "Label": "Email Address",
+            "DefaultColumnWidth": 25,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true
+          },
+          {
+            "Id": "Phone",
+            "SourceField": "Phone",
+            "DataType": "String",
+            "Label": "Phone Number",
+            "DefaultColumnWidth": 18,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true
+          },
+          {
+            "Id": "Website",
+            "SourceField": "Website",
+            "DataType": "String",
+            "Label": "Website",
+            "DefaultColumnWidth": 18,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true
+          },
+          {
+            "Id": "CompanyName",
+            "SourceField": "Company.Name",
+            "DataType": "String",
+            "Label": "Company",
+            "DefaultColumnWidth": 20,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true,
+            "Groupable": true
+          },
+          {
+            "Id": "City",
+            "SourceField": "Address.City",
+            "DataType": "String",
+            "Label": "City",
+            "DefaultColumnWidth": 15,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true,
+            "Groupable": true
+          },
+          {
+            "Id": "Street",
+            "SourceField": "Address.Street",
+            "DataType": "String",
+            "Label": "Street Address",
+            "DefaultColumnWidth": 22,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true
+          },
+          {
+            "Id": "Suite",
+            "SourceField": "Address.Suite",
+            "DataType": "String",
+            "Label": "Suite/Apt",
+            "DefaultColumnWidth": 12,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true
+          },
+          {
+            "Id": "Zipcode",
+            "SourceField": "Address.Zipcode",
+            "DataType": "String",
+            "Label": "Zip Code",
+            "DefaultColumnWidth": 12,
+            "Exportable": true,
+            "Sortable": true,
+            "Filterable": true
+          }
+        ],
+        "Pagination": {
+          "PageSize": 10,
+          "PageSizes": [5, 10, 20, 50]
+        }
+      },
+      {
+        "Id": "AddForm",
+        "WidgetType": "Form",
+        "Title": "Add New User",
+        "Description": "Fill in the details to add a new user",
+        "SaveAPIURL": "",
+        "SaveAPIMethod": "POST",
+        "CloseOnSave": true,
+        "ShowCancelButton": true,
+        "ShowResetButton": true,
+        "Style": {
+          "width": "600px"
+        },
+        "Fields": [
+          {
+            "Id": "name",
+            "Label": "Full Name",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter full name",
+            "CanBeBlank": false,
+            "MaxLength": 100,
+            "MinLength": 2,
+            "Required": true,
+            "ErrorMessage": "Name is required",
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "username",
+            "Label": "Username",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter username",
+            "CanBeBlank": false,
+            "MaxLength": 50,
+            "MinLength": 3,
+            "Required": true,
+            "ErrorMessage": "Username is required and must be 3-50 characters",
+            "Style": {
+              "width": "100%"
+            },
+            "Validation": {
+              "Pattern": "^[a-zA-Z0-9_]{3,50}$",
+              "PatternMessage": "Only letters, numbers and underscore allowed"
+            }
+          },
+          {
+            "Id": "email",
+            "Label": "Email Address",
+            "WidgetType": "TextField",
+            "DataType": "Email",
+            "Placeholder": "Enter email address",
+            "CanBeBlank": false,
+            "Required": true,
+            "ErrorMessage": "Invalid email format",
+            "Validation": {
+              "Pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "PatternMessage": "Please enter a valid email address"
+            },
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "phone",
+            "Label": "Phone Number",
+            "WidgetType": "TextField",
+            "DataType": "Phone",
+            "Placeholder": "Enter phone number",
+            "CanBeBlank": true,
+            "MaxLength": 20,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "website",
+            "Label": "Website",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter website URL",
+            "CanBeBlank": true,
+            "MaxLength": 100,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "company_name",
+            "Label": "Company Name",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter company name",
+            "CanBeBlank": true,
+            "MaxLength": 100,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_street",
+            "Label": "Street Address",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter street address",
+            "CanBeBlank": true,
+            "MaxLength": 100,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_suite",
+            "Label": "Suite/Apartment",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter suite or apartment number",
+            "CanBeBlank": true,
+            "MaxLength": 50,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_city",
+            "Label": "City",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter city",
+            "CanBeBlank": true,
+            "MaxLength": 50,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_zipcode",
+            "Label": "Zip Code",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "Placeholder": "Enter zip code",
+            "CanBeBlank": true,
+            "MaxLength": 20,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          }
+        ]
+      },
+      {
+        "Id": "EditForm",
+        "WidgetType": "Form",
+        "Title": "Edit User",
+        "Description": "Update user details",
+        "SaveAPIURL": "",
+        "SaveAPIMethod": "PUT",
+        "GetAPIURL": "",
+        "GetAPIMethod": "GET",
+        "CloseOnSave": true,
+        "ShowCancelButton": true,
+        "ShowResetButton": true,
+        "Style": {
+          "width": "600px"
+        },
+        "Fields": [
+          {
+            "Id": "id",
+            "Label": "ID",
+            "WidgetType": "HiddenField",
+            "DataType": "Number",
+            "Visible": false
+          },
+          {
+            "Id": "name",
+            "Label": "Full Name",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": false,
+            "MaxLength": 100,
+            "MinLength": 2,
+            "Required": true,
+            "ErrorMessage": "Name is required",
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "username",
+            "Label": "Username",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": false,
+            "MaxLength": 50,
+            "MinLength": 3,
+            "Required": true,
+            "ReadOnly": true,
+            "ErrorMessage": "Username is required",
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "email",
+            "Label": "Email Address",
+            "WidgetType": "TextField",
+            "DataType": "Email",
+            "CanBeBlank": false,
+            "Required": true,
+            "ErrorMessage": "Invalid email format",
+            "Validation": {
+              "Pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "PatternMessage": "Please enter a valid email address"
+            },
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "phone",
+            "Label": "Phone Number",
+            "WidgetType": "TextField",
+            "DataType": "Phone",
+            "CanBeBlank": true,
+            "MaxLength": 20,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "website",
+            "Label": "Website",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": true,
+            "MaxLength": 100,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "company_name",
+            "Label": "Company Name",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": true,
+            "MaxLength": 100,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_street",
+            "Label": "Street Address",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": true,
+            "MaxLength": 100,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_suite",
+            "Label": "Suite/Apartment",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": true,
+            "MaxLength": 50,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_city",
+            "Label": "City",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": true,
+            "MaxLength": 50,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          },
+          {
+            "Id": "address_zipcode",
+            "Label": "Zip Code",
+            "WidgetType": "TextField",
+            "DataType": "String",
+            "CanBeBlank": true,
+            "MaxLength": 20,
+            "Required": false,
+            "Style": {
+              "width": "100%"
+            }
+          }
+        ]
+      }
+    ]
+            }
           }
         }
       ]

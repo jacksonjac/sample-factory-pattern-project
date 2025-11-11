@@ -16,7 +16,7 @@ const CustomerPage: React.FC = () => {
       .then((r) => r.json())
       .then((data) => {
         console.log("Fetched JSON:", data); // 👈 check structure
-        setPage(data.customer); // ✅ FIX: use data.customer, not data.pages.customer
+        setPage(data); // ✅ FIX: use data.customer, not data.pages.customer
       })
       .catch((e) => {
         console.error(e);
@@ -38,8 +38,7 @@ const CustomerPage: React.FC = () => {
   if (!page) return <div style={{ padding: 20 }}>No page data</div>;
 
   return (
-    <div style={{ padding: 20 }}>
-      <h1>{page.Title}</h1>
+    <div style={{ padding: 10 }}>    
       <p>{page.Description}</p>
 
       <PageRenderer widgets={page.Widgets || []} actionHandler={actionHandler} />
